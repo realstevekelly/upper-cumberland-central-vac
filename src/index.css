@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-sage: #4A6B5D;
+  --color-sage-dark: #385448;
+  --color-sage-deep: #1E2B26;
+  --color-sage-soft: #E9F0EC;
+  --color-stone-bg: #F5F1EB;
+  --color-stone-surface: #ECE6DC;
+  --color-stone-border: #DDD5C8;
+  --color-charcoal: #1F2933;
+  --color-charcoal-body: #3A4652;
+  --color-charcoal-muted: #52606D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F1EB;
+    color: #1F2933;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(74, 107, 93, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 107, 93, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

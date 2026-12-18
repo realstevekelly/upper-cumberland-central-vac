@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "A lead submission from the landing page",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the lead"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the lead"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the lead"
+        },
+        "details": {
+          "type": "string",
+          "description": "Description of the vacuum issue or inquiry"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "resolved"],
+          "description": "Current status of the lead"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "leads": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "Collection of all lead form submissions."
+    }
+  }
+}
