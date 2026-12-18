@@ -4,9 +4,9 @@ export const SITE_DOMAIN = "uppercumberlandcentralvac.com";
 export const CONTACT_EMAIL = "info@uppercumberlandcentralvac.com";
 export const PRIMARY_CTA_LABEL = "Get My Free Layout & Quote";
 
-// PLACEHOLDER PHONE: Swap this single tracking number to update all phone links and buttons site-wide.
-export const TRACKING_PHONE = "(931) XXX-XXXX";
-export const TRACKING_PHONE_HREF = "tel:+19310000000"; // PLACEHOLDER: Replace digits with live tracking number
+// Live contact / call-routing phone number (update here to change site-wide)
+export const TRACKING_PHONE = "(931) 349-6621";
+export const TRACKING_PHONE_HREF = "tel:+19313496621";
 
 export type PriorityTag = "INSTALL_10PCT" | "REPAIR_GOODWILL";
 
