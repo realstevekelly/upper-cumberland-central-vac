@@ -9,7 +9,11 @@ import {
   Sparkles,
   AlertCircle,
 } from "lucide-react";
-import { TRACKING_PHONE, TRACKING_PHONE_HREF } from "../config/site";
+import {
+  LEAD_WEBHOOK_URL,
+  TRACKING_PHONE,
+  TRACKING_PHONE_HREF,
+} from "../config/site";
 import {
   STARTER_ACTIONS,
   WELCOME_MESSAGE,
@@ -186,18 +190,19 @@ export default function CentralVacAssistant({
       timestamp: new Date().toISOString(),
     };
 
-    const webhookUrl = (import.meta.env.VITE_WEBHOOK_URL || "").trim();
+    const webhookUrl = LEAD_WEBHOOK_URL;
 
     try {
       if (webhookUrl) {
         const res = await fetch(webhookUrl, {
           method: "POST",
+          mode: "no-cors",
           headers: {
             "Content-Type": "text/plain;charset=utf-8",
           },
           body: JSON.stringify(payload),
         });
-        // Note: Google Apps Script sometimes returns opaque/redirected responses or 200 OK
+        // Note: Google Apps Script returns an opaque response in no-cors mode
         if (!res.ok && res.type !== "opaque") {
           throw new Error(`Webhook returned HTTP ${res.status}`);
         }
@@ -380,9 +385,7 @@ export default function CentralVacAssistant({
     void submitLeadPayload(editDraft);
   };
 
-  const webhookConfigured = Boolean(
-    (import.meta.env.VITE_WEBHOOK_URL || "").trim()
-  );
+  const webhookConfigured = Boolean(LEAD_WEBHOOK_URL);
   const showLocalTestBadge = !webhookConfigured && isLocalhostEnvironment();
 
   const step1Done = Boolean(lead.jobType);

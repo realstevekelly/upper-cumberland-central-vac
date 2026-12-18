@@ -8,6 +8,16 @@ export const PRIMARY_CTA_LABEL = "Get My Free Layout & Quote";
 export const TRACKING_PHONE = "(931) 349-6621";
 export const TRACKING_PHONE_HREF = "tel:+19313496621";
 
+// Google Sheets + ntfy lead router webhook (override via VITE_WEBHOOK_URL in Vercel if needed)
+export const DEFAULT_LEAD_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbzu3eYmo-B7h_92vvcqg9LYl8tt-SsBoGlP8KateFUZR-DEVbHcEDX8r6U7Izpp-PO47Q/exec";
+
+export const LEAD_WEBHOOK_URL = (
+  import.meta.env.VITE_WEBHOOK_URL ||
+  import.meta.env.VITE_LEAD_WEBHOOK_URL ||
+  DEFAULT_LEAD_WEBHOOK_URL
+).trim();
+
 export type PriorityTag = "INSTALL_10PCT" | "REPAIR_GOODWILL";
 
 export interface QualifierProjectOption {

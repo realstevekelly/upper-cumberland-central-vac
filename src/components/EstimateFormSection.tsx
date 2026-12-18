@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import {
+  LEAD_WEBHOOK_URL,
   QUALIFIER_BEST_TIMES,
   QUALIFIER_HOME_SIZES,
   QUALIFIER_PROJECT_OPTIONS,
@@ -23,11 +24,6 @@ import {
   type QualifierTimeline,
   type QualifierTown,
 } from "../config/site";
-
-const LEAD_WEBHOOK_URL =
-  import.meta.env.VITE_WEBHOOK_URL ||
-  import.meta.env.VITE_LEAD_WEBHOOK_URL ||
-  "";
 
 interface EstimateFormSectionProps {
   selectedProjectType?: ProjectType;
